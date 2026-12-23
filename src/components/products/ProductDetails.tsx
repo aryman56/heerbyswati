@@ -40,7 +40,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
     <div className="py-10 lg:py-16">
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
         {/* Gallery */}
-        <div>
+        <div className="min-w-0">
           <ProductGallery
             images={product.images}
             videos={product.videos}
@@ -52,7 +52,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
         </div>
 
         {/* Info */}
-        <div className="flex flex-col">
+        <div className="flex min-w-0 flex-col">
           <p className="eyebrow">{product.category}</p>
           <h1 className="mt-3 font-serif text-3xl leading-tight text-espresso sm:text-4xl lg:text-[2.6rem]">
             {product.name}

@@ -59,9 +59,9 @@ export default function ProductGallery({
   const goNext = () => scrollToIndex((activeIndex + 1) % media.length);
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex w-full min-w-0 flex-col gap-4">
       {/* Main swipeable slider */}
-      <div className="group relative aspect-[3/4] overflow-hidden bg-beige shadow-soft">
+      <div className="group relative aspect-[3/4] w-full overflow-hidden bg-beige shadow-soft">
         <div
           ref={sliderRef}
           onScroll={handleScroll}
