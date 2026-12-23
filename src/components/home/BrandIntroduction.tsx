@@ -42,7 +42,7 @@ export default function BrandIntroduction() {
             <Heart className="ml-3 inline h-6 w-6 fill-gold text-gold" />
           </h2>
           <p className="mt-6 text-base leading-[1.8] font-light text-warmgrey">
-            At HEER STUDIO BY SWATI, we believe every outfit tells a story. Our
+            At HeerStudio BY SWATI, we believe every outfit tells a story. Our
             collections celebrate the beauty of Indian ethnic fashion with
             elegant designs, timeless styles and a touch of modern
             sophistication.

@@ -26,7 +26,7 @@ export default function About() {
           >
             <p className="eyebrow">About Us</p>
             <h1 className="mx-auto mt-4 max-w-3xl font-serif text-4xl leading-tight text-espresso sm:text-5xl">
-              The Story Behind HEER STUDIO BY SWATI
+              The Story Behind HeerStudio BY SWATI
             </h1>
           </motion.div>
         </div>
@@ -45,7 +45,7 @@ export default function About() {
             <p className="eyebrow">Our Philosophy</p>
             <div className="mt-6 space-y-6 text-[15px] leading-[1.9] font-light text-warmgrey sm:text-base">
               <p>
-                HEER STUDIO BY SWATI is a celebration of Indian ethnic fashion,
+                HeerStudio BY SWATI is a celebration of Indian ethnic fashion,
                 timeless elegance and individual style.
               </p>
               <p>
@@ -64,7 +64,7 @@ export default function About() {
             </div>
 
             <p className="mt-8 flex items-center gap-3 font-accent text-2xl italic text-espresso">
-              HEER STUDIO BY SWATI — Fashion Made With Love
+              HeerStudio BY SWATI — Fashion Made With Love
               <Heart className="h-5 w-5 shrink-0 fill-gold text-gold" />
             </p>
 

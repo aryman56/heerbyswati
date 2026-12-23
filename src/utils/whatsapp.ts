@@ -1,10 +1,10 @@
-export const WHATSAPP_NUMBER = '918130300190';
-export const DISPLAY_PHONE = '8130300190';
+export const WHATSAPP_NUMBER = '919355122975';
+export const DISPLAY_PHONE = '9355122975';
 export const EMAIL = 'heerstudiobyswati@gmail.com';
 export const INSTAGRAM_URL = 'https://www.instagram.com/heerstudio_by_swati/';
 
 const BASE_MESSAGE =
-  "Hi, I would like to know more about HEER STUDIO BY SWATI's collection.";
+  "Hi, I would like to know more about HeerStudio BY SWATI's collection.";
 
 const formatINR = (value: number) =>
   `Rs. ${value.toLocaleString('en-IN')}`;
@@ -47,7 +47,7 @@ export function productEnquiryUrl({
   const mediaUrl = toAbsoluteUrl(image);
 
   const lines = [
-    `Hi HEER STUDIO BY SWATI,`,
+    `Hi HeerStudio BY SWATI,`,
     ``,
     `I am interested in the following product:`,
     ``,

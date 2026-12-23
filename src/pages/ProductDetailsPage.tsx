@@ -16,10 +16,10 @@ export default function ProductDetailsPage() {
 
   useEffect(() => {
     if (product) {
-      document.title = `${product.name} | HEER STUDIO BY SWATI`;
+      document.title = `${product.name} | HeerStudio BY SWATI`;
     }
     return () => {
-      document.title = 'HEER STUDIO BY SWATI | Premium Indian Ethnic Wear';
+      document.title = 'HeerStudio BY SWATI | Premium Indian Ethnic Wear';
     };
   }, [product]);
 

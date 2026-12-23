@@ -49,7 +49,7 @@ export default function InstagramGallery() {
             >
               <img
                 src={src}
-                alt={`HEER STUDIO BY SWATI Instagram moment ${i + 1}`}
+                alt={`HeerStudio BY SWATI Instagram moment ${i + 1}`}
                 loading="lazy"
                 className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
               />

@@ -23,7 +23,7 @@ export default function Collections() {
               Three Edits, One Philosophy
             </h1>
             <p className="mx-auto mt-4 max-w-xl font-light text-warmgrey">
-              Every collection at HEER STUDIO BY SWATI is built around a mood —
+              Every collection at HeerStudio BY SWATI is built around a mood —
               find the one that matches your moment.
             </p>
           </motion.div>

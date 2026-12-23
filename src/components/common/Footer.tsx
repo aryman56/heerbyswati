@@ -35,7 +35,7 @@ export default function Footer() {
         {/* Brand */}
         <div>
           <p className="font-accent text-2xl tracking-[0.12em] text-cream">
-            HEER <span className="text-gold">STUDIO</span>
+            Heer<span className="text-gold">Studio</span>
           </p>
           <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.42em] text-cream/60">
             by Swati
@@ -140,7 +140,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="container-boutique flex flex-col items-center gap-3 py-6 text-center">
           <p className="text-xs font-light tracking-wide text-cream/50">
-            © {new Date().getFullYear()} HEER STUDIO BY SWATI. All rights reserved.
+            © {new Date().getFullYear()} HeerStudio BY SWATI. All rights reserved.
           </p>
           <div className="text-[11px] font-light leading-relaxed tracking-wide text-cream/45">
             <p>

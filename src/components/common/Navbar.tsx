@@ -39,9 +39,9 @@ export default function Navbar() {
     >
       <div className="container-boutique flex h-16 items-center justify-between gap-4 lg:h-20">
         {/* Brand */}
-        <Link to="/" className="flex flex-col leading-tight" aria-label="HEER STUDIO BY SWATI — Home">
+        <Link to="/" className="flex flex-col leading-tight" aria-label="HeerStudio BY SWATI — Home">
           <span className="font-accent text-xl tracking-[0.12em] text-espresso sm:text-2xl">
-            HEER <span className="text-gold">STUDIO</span>
+            Heer<span className="text-gold">Studio</span>
           </span>
           <span className="text-[9px] font-medium uppercase tracking-[0.42em] text-warmgrey sm:text-[10px]">
             by Swati
