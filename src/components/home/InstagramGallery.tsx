@@ -25,7 +25,7 @@ export default function InstagramGallery() {
         >
           <p className="eyebrow">Follow Along</p>
           <h2 className="mt-4 font-serif text-3xl leading-tight text-espresso sm:text-4xl">
-            @heerstudiobyswati
+            @heerstudio_by_swati
           </h2>
           <p className="mt-4 font-light text-warmgrey">
             A peek into our latest arrivals, styling moments and behind-the-scenes

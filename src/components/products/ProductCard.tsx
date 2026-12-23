@@ -54,25 +54,6 @@ export default function ProductCard({ product }: ProductCardProps) {
           )}
         </Link>
 
-        {/* Labels */}
-        <div className="pointer-events-none absolute left-3 top-3 flex flex-col gap-2">
-          {product.isNewArrival && (
-            <span className="bg-gold px-3 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-white">
-              New Arrival
-            </span>
-          )}
-          {product.featured && (
-            <span className="bg-espresso/90 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-champagne">
-              Featured
-            </span>
-          )}
-          {!product.available && (
-            <span className="bg-espresso px-3 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-cream/80">
-              Sold Out
-            </span>
-          )}
-        </div>
-
         {/* Enquiry overlay button */}
         <a
           href={productEnquiryUrl({
@@ -91,7 +72,26 @@ export default function ProductCard({ product }: ProductCardProps) {
         </a>
       </div>
 
-      <div className="flex flex-1 flex-col pt-4">
+      <div className="flex flex-1 flex-col pt-3.5 sm:pt-4">
+        {(product.isNewArrival || product.featured || !product.available) && (
+          <div className="mb-2 flex flex-wrap gap-1.5">
+            {product.isNewArrival && (
+              <span className="bg-gold px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.12em] text-white sm:px-2.5 sm:text-[10px]">
+                New Arrival
+              </span>
+            )}
+            {product.featured && (
+              <span className="bg-espresso/90 px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.12em] text-champagne sm:px-2.5 sm:text-[10px]">
+                Featured
+              </span>
+            )}
+            {!product.available && (
+              <span className="bg-espresso px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.12em] text-cream/80 sm:px-2.5 sm:text-[10px]">
+                Sold Out
+              </span>
+            )}
+          </div>
+        )}
         <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-gold">
           {product.category}
         </p>

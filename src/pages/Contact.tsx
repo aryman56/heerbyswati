@@ -122,10 +122,10 @@ export default function Contact() {
               </span>
               <h2 className="mt-5 font-serif text-xl text-espresso">Instagram</h2>
               <p className="mt-2 text-sm font-light text-warmgrey">
-                Follow @heerstudiobyswati for new arrivals and styling ideas.
+                Follow @heerstudio_by_swati for new arrivals and styling ideas.
               </p>
               <span className="mt-4 text-sm font-medium tracking-wide text-espresso">
-                @heerstudiobyswati
+                @heerstudio_by_swati
               </span>
             </motion.a>
           </div>

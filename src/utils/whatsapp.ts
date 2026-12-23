@@ -1,7 +1,7 @@
 export const WHATSAPP_NUMBER = '918130300190';
 export const DISPLAY_PHONE = '8130300190';
 export const EMAIL = 'heerstudiobyswati@gmail.com';
-export const INSTAGRAM_URL = 'https://www.instagram.com/';
+export const INSTAGRAM_URL = 'https://www.instagram.com/heerstudio_by_swati/';
 
 const BASE_MESSAGE =
   "Hi, I would like to know more about HEER STUDIO BY SWATI's collection.";

@@ -41,7 +41,7 @@ export default function Modal({
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[70] flex items-end justify-center p-3 sm:items-center sm:p-6"
+          className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -62,7 +62,7 @@ export default function Modal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={{ duration: 0.32, ease: 'easeOut' }}
-            className={`relative max-h-[92vh] w-full overflow-y-auto bg-cream shadow-soft ${className}`}
+            className={`relative max-h-[82vh] w-full overflow-y-auto bg-cream shadow-soft sm:max-h-[90vh] ${className}`}
           >
             <div className="h-1 bg-gradient-to-r from-gold via-champagne to-gold" />
             <button
