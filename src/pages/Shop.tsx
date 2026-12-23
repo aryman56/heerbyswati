@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import ProductFilters, { type SortOption } from '@/components/products/ProductFilters';
 import ProductGrid from '@/components/products/ProductGrid';
+import CollectionComingSoon from '@/components/products/CollectionComingSoon';
 import { PRODUCTS, CATEGORIES } from '@/data/products';
 import type { Product } from '@/types/product';
 
@@ -93,19 +94,25 @@ export default function Shop() {
       {/* Listing */}
       <section className="py-12 lg:py-16">
         <div className="container-boutique">
-          <ProductFilters
-            activeCategory={activeCategory}
-            onCategoryChange={handleCategoryChange}
-            searchQuery={searchQuery}
-            onSearchChange={setSearchQuery}
-            sortOption={sortOption}
-            onSortChange={setSortOption}
-            resultCount={filteredProducts.length}
-          />
+          {PRODUCTS.length === 0 ? (
+            <CollectionComingSoon />
+          ) : (
+            <>
+              <ProductFilters
+                activeCategory={activeCategory}
+                onCategoryChange={handleCategoryChange}
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
+                sortOption={sortOption}
+                onSortChange={setSortOption}
+                resultCount={filteredProducts.length}
+              />
 
-          <div className="mt-12">
-            <ProductGrid products={filteredProducts} onClearFilters={clearFilters} />
-          </div>
+              <div className="mt-12">
+                <ProductGrid products={filteredProducts} onClearFilters={clearFilters} />
+              </div>
+            </>
+          )}
         </div>
       </section>
     </>

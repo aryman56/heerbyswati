@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import ProductCard from '@/components/products/ProductCard';
+import CollectionComingSoon from '@/components/products/CollectionComingSoon';
 import { getFeaturedProducts } from '@/data/products';
 
 export default function FeaturedProducts() {
@@ -36,19 +37,25 @@ export default function FeaturedProducts() {
           </Link>
         </motion.div>
 
-        <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3 lg:gap-x-8">
-          {featured.map((product) => (
-            <motion.div
-              key={product.id}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true, margin: '0px' }}
-              transition={{ duration: 0.35 }}
-            >
-              <ProductCard product={product} />
-            </motion.div>
-          ))}
-        </div>
+        {featured.length === 0 ? (
+          <div className="mt-12">
+            <CollectionComingSoon />
+          </div>
+        ) : (
+          <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3 lg:gap-x-8">
+            {featured.map((product) => (
+              <motion.div
+                key={product.id}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true, margin: '0px' }}
+                transition={{ duration: 0.35 }}
+              >
+                <ProductCard product={product} />
+              </motion.div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

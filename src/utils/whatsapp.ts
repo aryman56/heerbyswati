@@ -20,16 +20,32 @@ export function generalEnquiryUrl(): string {
 interface ProductEnquiryInput {
   name: string;
   price: number;
+  slug?: string;
+  image?: string | null;
   size?: string | null;
   color?: string | null;
+}
+
+function toAbsoluteUrl(path?: string | null): string | null {
+  if (!path) return null;
+  if (/^https?:\/\//i.test(path)) return path;
+  if (typeof window !== 'undefined' && window.location?.origin) {
+    return `${window.location.origin}${path.startsWith('/') ? path : `/${path}`}`;
+  }
+  return path;
 }
 
 export function productEnquiryUrl({
   name,
   price,
+  slug,
+  image,
   size,
   color,
 }: ProductEnquiryInput): string {
+  const productUrl = slug ? toAbsoluteUrl(`/product/${slug}`) : null;
+  const mediaUrl = toAbsoluteUrl(image);
+
   const lines = [
     `Hi HEER STUDIO BY SWATI,`,
     ``,
@@ -39,6 +55,8 @@ export function productEnquiryUrl({
     `Price: ${formatINR(price)}`,
     size ? `Size: ${size}` : null,
     color ? `Colour: ${color}` : null,
+    productUrl ? `Product Link: ${productUrl}` : null,
+    mediaUrl ? `Image: ${mediaUrl}` : null,
     ``,
     `Please share more details about availability, sizes and ordering.`,
     ``,
@@ -51,6 +69,8 @@ export function productEnquiryUrl({
 export const productEnquiryLink = (product: {
   name: string;
   price: number;
+  slug?: string;
+  image?: string | null;
   size?: string | null;
   color?: string | null;
 }) =>

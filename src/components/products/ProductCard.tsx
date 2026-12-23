@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Play } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/common/WhatsAppIcon';
 import type { Product } from '@/types/product';
 import { formatPrice, productEnquiryUrl } from '@/utils/whatsapp';
@@ -9,6 +10,7 @@ interface ProductCardProps {
 
 export default function ProductCard({ product }: ProductCardProps) {
   const [primaryImage] = product.images;
+  const primaryVideo = product.videos?.[0];
   const hoverImage =
     product.images.length > 1 ? product.images[1] : primaryImage;
 
@@ -20,19 +22,36 @@ export default function ProductCard({ product }: ProductCardProps) {
           aria-label={`View details of ${product.name}`}
           className="block aspect-[3/4] overflow-hidden"
         >
-          <img
-            src={primaryImage}
-            alt={product.name}
-            loading="lazy"
-            className="h-full w-full object-cover object-top transition-all duration-700 ease-out group-hover:scale-105 group-hover:opacity-0"
-          />
-          <img
-            src={hoverImage}
-            alt=""
-            aria-hidden
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-opacity duration-700 ease-out group-hover:opacity-100"
-          />
+          {primaryImage ? (
+            <img
+              src={primaryImage}
+              alt={product.name}
+              loading="lazy"
+              className="h-full w-full object-cover object-top transition-all duration-700 ease-out group-hover:scale-105 group-hover:opacity-0"
+            />
+          ) : primaryVideo ? (
+            <video
+              src={`${primaryVideo}#t=0.1`}
+              muted
+              playsInline
+              preload="metadata"
+              aria-label={product.name}
+              className="h-full w-full object-cover object-top transition-all duration-700 ease-out group-hover:scale-105"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center bg-beige">
+              <Play className="h-8 w-8 text-gold" strokeWidth={1.25} />
+            </div>
+          )}
+          {hoverImage && (
+            <img
+              src={hoverImage}
+              alt=""
+              aria-hidden
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-opacity duration-700 ease-out group-hover:opacity-100"
+            />
+          )}
         </Link>
 
         {/* Labels */}
@@ -59,6 +78,8 @@ export default function ProductCard({ product }: ProductCardProps) {
           href={productEnquiryUrl({
             name: product.name,
             price: product.price,
+            slug: product.slug,
+            image: primaryImage ?? primaryVideo ?? null,
           })}
           target="_blank"
           rel="noopener noreferrer"

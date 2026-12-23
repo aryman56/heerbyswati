@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Heart, Mail, Phone } from 'lucide-react';
 import { Instagram } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/common/WhatsAppIcon';
+import { useDeveloperPromo } from '@/context/DeveloperPromoContext';
 import {
   DISPLAY_PHONE,
   EMAIL,
@@ -26,6 +27,8 @@ const NAV_LINKS = [
 ];
 
 export default function Footer() {
+  const { openPromo } = useDeveloperPromo();
+
   return (
     <footer className="bg-espresso text-cream/80">
       <div className="container-boutique grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4 lg:py-20">
@@ -135,9 +138,33 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <p className="container-boutique py-6 text-center text-xs font-light tracking-wide text-cream/50">
-          © {new Date().getFullYear()} HEER STUDIO BY SWATI. All rights reserved.
-        </p>
+        <div className="container-boutique flex flex-col items-center gap-3 py-6 text-center">
+          <p className="text-xs font-light tracking-wide text-cream/50">
+            © {new Date().getFullYear()} HEER STUDIO BY SWATI. All rights reserved.
+          </p>
+          <div className="text-[11px] font-light leading-relaxed tracking-wide text-cream/45">
+            <p>
+              Designed & Developed by{' '}
+              <button
+                type="button"
+                onClick={openPromo}
+                className="text-cream/70 underline-offset-4 transition-colors duration-300 hover:text-gold hover:underline"
+              >
+                Aryman Gupta
+              </button>
+            </p>
+            <p className="mt-1">
+              Need a website or custom software?{' '}
+              <button
+                type="button"
+                onClick={openPromo}
+                className="text-cream/70 underline-offset-4 transition-colors duration-300 hover:text-gold hover:underline"
+              >
+                Let’s Connect →
+              </button>
+            </p>
+          </div>
+        </div>
       </div>
     </footer>
   );

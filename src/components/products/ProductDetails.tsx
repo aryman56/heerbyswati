@@ -21,9 +21,17 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
     product.colors.length === 1 ? product.colors[0] : null,
   );
 
+  const activeMedia =
+    (selectedColor && product.colorImages?.[selectedColor]) ||
+    product.images[0] ||
+    product.videos?.[0] ||
+    null;
+
   const enquiryHref = productEnquiryUrl({
     name: product.name,
     price: product.price,
+    slug: product.slug,
+    image: activeMedia,
     size: selectedSize,
     color: selectedColor,
   });
@@ -33,7 +41,14 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
         {/* Gallery */}
         <div>
-          <ProductGallery images={product.images} productName={product.name} />
+          <ProductGallery
+            images={product.images}
+            videos={product.videos}
+            activeImageSrc={
+              selectedColor ? product.colorImages?.[selectedColor] : undefined
+            }
+            productName={product.name}
+          />
         </div>
 
         {/* Info */}

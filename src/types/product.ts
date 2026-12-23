@@ -12,6 +12,8 @@ export interface Product {
   category: Category;
   description: string;
   images: string[];
+  videos?: string[];
+  colorImages?: Record<string, string>;
   sizes: string[];
   colors: string[];
   featured: boolean;
