@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://heer-studio-by-swati.vercel.app/sitemap.xml

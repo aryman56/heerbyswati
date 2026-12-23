@@ -1,0 +1,97 @@
+import { Link } from 'react-router-dom';
+import { WhatsAppIcon } from '@/components/common/WhatsAppIcon';
+import type { Product } from '@/types/product';
+import { formatPrice, productEnquiryUrl } from '@/utils/whatsapp';
+
+interface ProductCardProps {
+  product: Product;
+}
+
+export default function ProductCard({ product }: ProductCardProps) {
+  const [primaryImage] = product.images;
+  const hoverImage =
+    product.images.length > 1 ? product.images[1] : primaryImage;
+
+  return (
+    <article className="group flex flex-col">
+      <div className="relative overflow-hidden bg-beige">
+        <Link
+          to={`/product/${product.slug}`}
+          aria-label={`View details of ${product.name}`}
+          className="block aspect-[3/4] overflow-hidden"
+        >
+          <img
+            src={primaryImage}
+            alt={product.name}
+            loading="lazy"
+            className="h-full w-full object-cover object-top transition-all duration-700 ease-out group-hover:scale-105 group-hover:opacity-0"
+          />
+          <img
+            src={hoverImage}
+            alt=""
+            aria-hidden
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-opacity duration-700 ease-out group-hover:opacity-100"
+          />
+        </Link>
+
+        {/* Labels */}
+        <div className="pointer-events-none absolute left-3 top-3 flex flex-col gap-2">
+          {product.isNewArrival && (
+            <span className="bg-gold px-3 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-white">
+              New Arrival
+            </span>
+          )}
+          {product.featured && (
+            <span className="bg-espresso/90 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-champagne">
+              Featured
+            </span>
+          )}
+          {!product.available && (
+            <span className="bg-espresso px-3 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-cream/80">
+              Sold Out
+            </span>
+          )}
+        </div>
+
+        {/* Enquiry overlay button */}
+        <a
+          href={productEnquiryUrl({
+            name: product.name,
+            price: product.price,
+          })}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute inset-x-3 bottom-3 flex translate-y-3 items-center justify-center gap-2 bg-espresso/95 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-cream opacity-0 backdrop-blur-sm transition-all duration-300 hover:bg-whatsapp hover:text-white group-hover:translate-y-0 group-hover:opacity-100 max-sm:translate-y-0 max-sm:opacity-100"
+          aria-label={`Enquire about ${product.name} on WhatsApp`}
+        >
+          <WhatsAppIcon className="h-4 w-4" />
+          Enquire
+        </a>
+      </div>
+
+      <div className="flex flex-1 flex-col pt-4">
+        <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-gold">
+          {product.category}
+        </p>
+        <h3 className="mt-1.5 font-serif text-base leading-snug text-espresso sm:text-lg">
+          <Link to={`/product/${product.slug}`} className="transition-colors duration-300 hover:text-gold">
+            {product.name}
+          </Link>
+        </h3>
+        <div className="mt-2 flex items-center justify-between gap-3">
+          <p className="font-accent text-lg font-medium tracking-wide text-espresso">
+            {formatPrice(product.price)}
+          </p>
+          <p
+            className={`text-[10px] uppercase tracking-[0.16em] ${
+              product.available ? 'text-warmgrey' : 'text-red-700'
+            }`}
+          >
+            {product.available ? 'In Stock' : 'Sold Out'}
+          </p>
+        </div>
+      </div>
+    </article>
+  );
+}
