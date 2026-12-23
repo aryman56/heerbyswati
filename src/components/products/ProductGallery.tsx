@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Play } from 'lucide-react';
 
@@ -25,48 +25,74 @@ export default function ProductGallery({
   ];
 
   const [activeIndex, setActiveIndex] = useState(0);
+  const sliderRef = useRef<HTMLDivElement>(null);
+
+  const scrollToIndex = useCallback((index: number) => {
+    const el = sliderRef.current;
+    setActiveIndex(index);
+    if (!el) return;
+    el.scrollTo({ left: index * el.clientWidth, behavior: 'smooth' });
+  }, []);
 
   useEffect(() => {
     if (!activeImageSrc) return;
     const index = images.indexOf(activeImageSrc);
     if (index !== -1) {
+      scrollToIndex(index);
+    }
+  }, [activeImageSrc, images, scrollToIndex]);
+
+  const handleScroll = () => {
+    const el = sliderRef.current;
+    if (!el || el.clientWidth === 0) return;
+    const index = Math.round(el.scrollLeft / el.clientWidth);
+    if (index !== activeIndex && index >= 0 && index < media.length) {
       setActiveIndex(index);
     }
-  }, [activeImageSrc, images]);
+  };
+
   const activeItem = media[activeIndex];
   const poster = images[0];
 
   const goPrev = () =>
-    setActiveIndex((i) => (i - 1 + media.length) % media.length);
-  const goNext = () => setActiveIndex((i) => (i + 1) % media.length);
+    scrollToIndex((activeIndex - 1 + media.length) % media.length);
+  const goNext = () => scrollToIndex((activeIndex + 1) % media.length);
 
   return (
     <div className="flex flex-col gap-4">
-      {/* Main media */}
+      {/* Main swipeable slider */}
       <div className="group relative aspect-[3/4] overflow-hidden bg-beige shadow-soft">
-        {media.map((item, i) =>
-          item.type === 'image' ? (
-            <img
-              key={`img-${item.src}`}
-              src={item.src}
-              alt={`${productName} — view ${i + 1}`}
-              loading={i === 0 ? 'eager' : 'lazy'}
-              className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-500 ${
-                i === activeIndex ? 'opacity-100' : 'pointer-events-none opacity-0'
-              }`}
-            />
-          ) : i === activeIndex ? (
-            <video
-              key={`vid-${item.src}`}
-              src={item.src}
-              poster={poster}
-              controls
-              playsInline
-              preload="metadata"
-              className="absolute inset-0 h-full w-full bg-espresso object-cover"
-            />
-          ) : null,
-        )}
+        <div
+          ref={sliderRef}
+          onScroll={handleScroll}
+          className="flex h-full w-full snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {media.map((item, i) => (
+            <div
+              key={`${item.type}-${item.src}`}
+              className="relative h-full w-full shrink-0 snap-center"
+            >
+              {item.type === 'image' ? (
+                <img
+                  src={item.src}
+                  alt={`${productName} — view ${i + 1}`}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  draggable={false}
+                  className="h-full w-full select-none object-cover object-top"
+                />
+              ) : (
+                <video
+                  src={item.src}
+                  poster={poster}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="h-full w-full bg-espresso object-cover"
+                />
+              )}
+            </div>
+          ))}
+        </div>
 
         {media.length > 1 && (
           <>
@@ -74,7 +100,7 @@ export default function ProductGallery({
               type="button"
               onClick={goPrev}
               aria-label="Previous media"
-              className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-cream/90 text-espresso opacity-0 shadow transition-all duration-300 hover:bg-cream group-hover:opacity-100"
+              className="absolute left-3 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-cream/90 text-espresso opacity-0 shadow transition-all duration-300 hover:bg-cream group-hover:opacity-100 sm:flex"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -82,15 +108,18 @@ export default function ProductGallery({
               type="button"
               onClick={goNext}
               aria-label="Next media"
-              className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-cream/90 text-espresso opacity-0 shadow transition-all duration-300 hover:bg-cream group-hover:opacity-100"
+              className="absolute right-3 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-cream/90 text-espresso opacity-0 shadow transition-all duration-300 hover:bg-cream group-hover:opacity-100 sm:flex"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
             {activeItem?.type !== 'video' && (
-              <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
+              <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-1.5">
                 {media.map((_, i) => (
-                  <span
+                  <button
                     key={i}
+                    type="button"
+                    onClick={() => scrollToIndex(i)}
+                    aria-label={`Go to slide ${i + 1}`}
                     className={`h-1.5 rounded-full transition-all duration-300 ${
                       i === activeIndex ? 'w-5 bg-gold' : 'w-1.5 bg-cream/80'
                     }`}
@@ -104,19 +133,19 @@ export default function ProductGallery({
 
       {/* Thumbnails */}
       {media.length > 1 && (
-        <div className="flex flex-wrap gap-3">
+        <div className="flex gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {media.map((item, i) => (
             <motion.button
               key={`${item.type}-${item.src}`}
               type="button"
-              onClick={() => setActiveIndex(i)}
+              onClick={() => scrollToIndex(i)}
               aria-label={
                 item.type === 'video'
                   ? `Play video ${i - images.length + 1}`
                   : `Show image ${i + 1}`
               }
               whileTap={{ scale: 0.95 }}
-              className={`relative aspect-[3/4] w-20 overflow-hidden border-2 bg-espresso transition-colors duration-300 ${
+              className={`relative aspect-[3/4] w-20 shrink-0 overflow-hidden border-2 bg-espresso transition-colors duration-300 ${
                 i === activeIndex
                   ? 'border-gold'
                   : 'border-transparent opacity-70 hover:opacity-100'
